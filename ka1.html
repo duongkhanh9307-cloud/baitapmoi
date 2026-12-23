@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Louis Vuitton · Danh mục sản phẩm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-secondary sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning text-uppercase" href="#">LOUIS VUITTON</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#san-pham" onclick="locDanhMuc('all')">Sản phẩm</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Danh mục</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="#san-pham" onclick="locDanhMuc('all')">Tất cả sản phẩm</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#san-pham" onclick="locDanhMuc('Trang phục')">Trang phục</a></li>
+                            <li><a class="dropdown-item" href="#san-pham" onclick="locDanhMuc('Giày & Kính')">Giày & Kính mát</a></li>
+                            <li><a class="dropdown-item" href="#san-pham" onclick="locDanhMuc('Túi & Ba lô')">Ba lô & Túi đeo</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center text-white">
+                    <span class="me-2">Giỏ hàng</span>
+                    <span class="badge text-bg-warning" id="soLuongGio">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-dark bg-gradient text-white py-5 border-bottom border-secondary">
+        <div class="container py-2">
+            <span class="badge text-bg-warning mb-3">BỘ SƯU TẬP TUẦN NÀY</span>
+            <h1 class="display-5 fw-bold text-white mb-2">Phong cách sang trọng, dấu ấn tinh tế</h1>
+            <p class="lead text-light opacity-75 mb-4">Khám phá trang phục, giày thể thao và phụ kiện da biểu tượng từ Louis Vuitton.</p>
+            <a href="#san-pham" class="btn btn-warning fw-semibold px-4">Xem sản phẩm</a>
+        </div>
+    </header>
+
+    <main class="container py-5" id="san-pham">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <p class="text-secondary fw-bold small text-uppercase mb-1">LOUIS VUITTON · GỢI Ý</p>
+                <h2 class="h3 fw-bold text-dark mb-0">Sản phẩm nổi bật</h2>
+            </div>
+            <span class="text-secondary small" id="demSanPham">6 sản phẩm</span>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+            <div class="col muc-san-pham" data-nhom="Trang phục">
+                <article class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden position-relative">
+                    <span class="badge text-bg-danger position-absolute top-0 start-0 m-3 z-1">SALE</span>
+                    <div class="ratio ratio-4x3 bg-white border-bottom">
+                        <img
+                            src="louis-vuitton-embroidered-signature-t-shirt--HUY41WNPL002_PM2_Front view.avif"
+                            class="object-fit-contain p-3"
+                            alt="Áo Thun Thêu Chữ Ký LV"
+                        >
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <p class="text-secondary small text-uppercase mb-1 ma-mon">ÁO THUN · 1AKM3Z</p>
+                        <h3 class="h5 fw-bold text-dark mb-2 ten-mon">Áo Thun Thêu Chữ Ký LV</h3>
+                        <p class="text-danger fw-bold mb-3 gia-mon">32.500.000 ₫</p>
+                        <div class="d-flex gap-2 mt-auto">
+                            <button type="button" class="btn btn-dark flex-grow-1" onclick="themVaoGio()">Thêm vào giỏ</button>
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark"
+                                data-bs-toggle="modal"
+                                data-bs-target="#productModal"
+                                data-link="https://vn.louisvuitton.com/vie-vn/products/embroidered-signature-t-shirt-nvprod8010052v/1AKM3Z"
+                                data-mota="Áo thun trắng phom cổ tròn trẻ trung, nổi bật với dòng chữ Marque L.Vuitton Déposée thêu hiệu ứng sợi len màu xanh nhạt tinh xảo trước ngực."
+                                onclick="moChiTiet(this)"
+                            >
+                                Chi tiết
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col muc-san-pham" data-nhom="Trang phục">
+                <article class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden position-relative">
+                    <span class="badge text-bg-success position-absolute top-0 start-0 m-3 z-1">NEW</span>
+                    <div class="ratio ratio-4x3 bg-white border-bottom">
+                        <img
+                            src="louis-vuitton-lasered-signature-patchwork-denim-blouson--HVA15WA0R650_PM2_Front view_2.avif"
+                            onerror="this.onerror=null;this.src='louis-vuitton-lasered-signature-patchwork-denim-blouson--HVA15WA0R650_PM2_Front view.avif'"
+                            class="object-fit-contain p-3"
+                            alt="Áo Khoác Denim Patchwork"
+                        >
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <p class="text-secondary small text-uppercase mb-1 ma-mon">ÁO KHOÁC · 1AK6J5</p>
+                        <h3 class="h5 fw-bold text-dark mb-2 ten-mon">Áo Khoác Denim Patchwork</h3>
+                        <p class="text-danger fw-bold mb-3 gia-mon">76.000.000 ₫</p>
+                        <div class="d-flex gap-2 mt-auto">
+                            <button type="button" class="btn btn-dark flex-grow-1" onclick="themVaoGio()">Thêm vào giỏ</button>
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark"
+                                data-bs-toggle="modal"
+                                data-bs-target="#productModal"
+                                data-link="https://vn.louisvuitton.com/vie-vn/products/lasered-signature-patchwork-denim-blouson-nvprod7590080v/1AK6J5?page=2"
+                                data-mota="Áo khoác denim xanh dương ghép mảng ô vuông họa tiết Monogram khắc laser hiện đại, kết hợp khóa kéo kim loại đính biểu tượng LV sang trọng."
+                                onclick="moChiTiet(this)"
+                            >
+                                Chi tiết
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col muc-san-pham" data-nhom="Giày & Kính">
+                <article class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden position-relative">
+                    <div class="ratio ratio-4x3 bg-white border-bottom">
+                        <img
+                            src="louis-vuitton-lv-trainer-sneaker--BM9U5PMI20_PM2_Front view_2.avif"
+                            onerror="this.onerror=null;this.src='louis-vuitton-lv-trainer-sneaker--BM9U5PMI20_PM2_Front view.avif'"
+                            class="object-fit-contain p-3"
+                            alt="Giày Thể Thao LV Trainer"
+                        >
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <p class="text-secondary small text-uppercase mb-1 ma-mon">GIÀY · 1A9JGV</p>
+                        <h3 class="h5 fw-bold text-dark mb-2 ten-mon">Giày Thể Thao LV Trainer</h3>
+                        <p class="text-danger fw-bold mb-3 gia-mon">36.500.000 ₫</p>
+                        <div class="d-flex gap-2 mt-auto">
+                            <button type="button" class="btn btn-dark flex-grow-1" onclick="themVaoGio()">Thêm vào giỏ</button>
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark"
+                                data-bs-toggle="modal"
+                                data-bs-target="#productModal"
+                                data-link="https://vn.louisvuitton.com/vie-vn/products/lv-trainer-sneaker-nvprod3150035v/1A9JGV"
+                                data-mota="Mẫu giày LV Trainer kinh điển kết hợp chất liệu Monogram Denim xanh dương cùng da bê trắng dập nổi họa tiết và đế cao su đính hoa Monogram."
+                                onclick="moChiTiet(this)"
+                            >
+                                Chi tiết
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col muc-san-pham" data-nhom="Giày & Kính">
+                <article class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden position-relative">
+                    <span class="badge text-bg-danger position-absolute top-0 start-0 m-3 z-1">SALE</span>
+                    <div class="ratio ratio-4x3 bg-white border-bottom">
+                        <img
+                            src="louis-vuitton-lv-clash-square-sunglasses--Z1579E_PM2_Front view.avif"
+                            class="object-fit-contain p-3"
+                            alt="Kính Mát LV Clash Vuông"
+                        >
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <p class="text-secondary small text-uppercase mb-1 ma-mon">KÍNH MÁT · Z1579E</p>
+                        <h3 class="h5 fw-bold text-dark mb-2 ten-mon">Kính Mát LV Clash Vuông</h3>
+                        <p class="text-danger fw-bold mb-3 gia-mon">14.500.000 ₫</p>
+                        <div class="d-flex gap-2 mt-auto">
+                            <button type="button" class="btn btn-dark flex-grow-1" onclick="themVaoGio()">Thêm vào giỏ</button>
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark"
+                                data-bs-toggle="modal"
+                                data-bs-target="#productModal"
+                                data-link="https://vn.louisvuitton.com/vie-vn/products/lv-clash-square-sunglasses-s00-nvprod3430092v/Z1579E"
+                                data-mota="Gọng kính dáng vuông bản dày màu đen bóng sắc sảo, tạo điểm nhấn với biểu tượng LV kim loại mạ vàng nổi bật ở hai bên càng kính."
+                                onclick="moChiTiet(this)"
+                            >
+                                Chi tiết
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col muc-san-pham" data-nhom="Túi & Ba lô">
+                <article class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden position-relative">
+                    <div class="ratio ratio-4x3 bg-white border-bottom">
+                        <img
+                            src="louis-vuitton-track-backpack-mm--M2A748_PM2_Front view.avif"
+                            class="object-fit-contain p-3"
+                            alt="Ba Lô Discovery MM"
+                        >
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <p class="text-secondary small text-uppercase mb-1 ma-mon">BA LÔ · M2A748</p>
+                        <h3 class="h5 fw-bold text-dark mb-2 ten-mon">Ba Lô Discovery MM</h3>
+                        <p class="text-danger fw-bold mb-3 gia-mon">92.000.000 ₫</p>
+                        <div class="d-flex gap-2 mt-auto">
+                            <button type="button" class="btn btn-dark flex-grow-1" onclick="themVaoGio()">Thêm vào giỏ</button>
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark"
+                                data-bs-toggle="modal"
+                                data-bs-target="#productModal"
+                                data-link="https://vn.louisvuitton.com/vie-vn/products/discovery-backpack-mm-h39-nvprod7860045v/M2A748"
+                                data-mota="Ba lô da bê mềm màu đen mờ phom dáng hiện đại, trang bị khóa kéo đôi uốn cong và ngăn trước đính ổ khóa bạc khắc logo LV tinh tế."
+                                onclick="moChiTiet(this)"
+                            >
+                                Chi tiết
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col muc-san-pham" data-nhom="Túi & Ba lô">
+                <article class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden position-relative">
+                    <span class="badge text-bg-success position-absolute top-0 start-0 m-3 z-1">NEW</span>
+                    <div class="ratio ratio-4x3 bg-white border-bottom">
+                        <img
+                            src="louis-vuitton-alpha-messenger--M28785_PM2_Front view.avif"
+                            class="object-fit-contain p-3"
+                            alt="Túi Đeo Chéo Alpha Messenger"
+                        >
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <p class="text-secondary small text-uppercase mb-1 ma-mon">TÚI ĐEO · M28785</p>
+                        <h3 class="h5 fw-bold text-dark mb-2 ten-mon">Túi Alpha Messenger</h3>
+                        <p class="text-danger fw-bold mb-3 gia-mon">63.000.000 ₫</p>
+                        <div class="d-flex gap-2 mt-auto">
+                            <button type="button" class="btn btn-dark flex-grow-1" onclick="themVaoGio()">Thêm vào giỏ</button>
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark"
+                                data-bs-toggle="modal"
+                                data-bs-target="#productModal"
+                                data-link="https://vn.louisvuitton.com/vie-vn/products/alpha-messenger-monogram-shadow-nvprod7540301v/M28785"
+                                data-mota="Túi đeo chéo Alpha Messenger sử dụng da bê Monogram Shadow dập chìm họa tiết màu đen tuyền, đi kèm dây đeo bản rộng dệt chữ Louis Vuitton."
+                                onclick="moChiTiet(this)"
+                            >
+                                Chi tiết
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-black text-white py-4 mt-4">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-white-50">© Louis Vuitton · Giao diện thực hành CSE122</span>
+            <a href="#" class="small text-warning text-decoration-underline">Lên đầu trang ↑</a>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header">
+                    <div>
+                        <p class="small text-secondary mb-0" id="modalMa"></p>
+                        <h3 class="modal-title h5 fw-bold text-dark" id="productModalLabel">Chi tiết sản phẩm</h3>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="ratio ratio-4x3 bg-white rounded-3 border mb-3">
+                        <img src="" alt="" id="modalAnh" class="object-fit-contain p-3">
+                    </div>
+                    <p class="text-danger fw-bold fs-5 mb-2" id="modalGia"></p>
+                    <p class="text-secondary mb-0" id="modalMoTa"></p>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <a href="#" target="_blank" id="modalLinkGoc" class="btn btn-dark">Xem trên Louis Vuitton</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src=" "></script>
+    <script>
+        let soLuong = 0;
+
+        function themVaoGio() {
+            soLuong = soLuong + 1;
+            document.getElementById("soLuongGio").textContent = soLuong;
+        }
+
+        function moChiTiet(nutBam) {
+            const theSanPham = nutBam.closest(".card");
+            const ten = theSanPham.querySelector(".ten-mon").textContent;
+            const ma = theSanPham.querySelector(".ma-mon").textContent;
+            const gia = theSanPham.querySelector(".gia-mon").textContent;
+            const anh = theSanPham.querySelector("img");
+
+            document.getElementById("productModalLabel").textContent = ten;
+            document.getElementById("modalMa").textContent = ma;
+            document.getElementById("modalGia").textContent = gia;
+            document.getElementById("modalMoTa").textContent = nutBam.getAttribute("data-mota");
+            document.getElementById("modalLinkGoc").href = nutBam.getAttribute("data-link");
+
+            const anhModal = document.getElementById("modalAnh");
+            anhModal.src = anh.currentSrc || anh.getAttribute("src");
+            anhModal.alt = ten;
+        }
+
+        function locDanhMuc(nhomChon) {
+            const danhSach = document.querySelectorAll(".muc-san-pham");
+            let dem = 0;
+
+            danhSach.forEach(function(muc) {
+                const nhom = muc.getAttribute("data-nhom");
+                if (nhomChon === "all" || nhom === nhomChon) {
+                    muc.classList.remove("d-none");
+                    dem = dem + 1;
+                } else {
+                    muc.classList.add("d-none");
+                }
+            });
+
+            document.getElementById("demSanPham").textContent = dem + " sản phẩm";
+        }
+    </script>
+</body>
+</html>
