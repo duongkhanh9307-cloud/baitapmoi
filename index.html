@@ -2,47 +2,136 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bước 1 - Responsive Grid</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Travel Explorer</title>
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-light py-4">
-
-    <div class="container">
-    <h1 class="h4 text-primary fw-semibold mb-1">Responsive grid</h1>
-    <p class="text-secondary small mb-3">1 cột · mobile | 2 cột · sm | 3 cột · lg</p>
-
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
-        <div class="col">
-            <div class="card h-100 rounded shadow-sm p-3">
-                <div class="mb-2"><span class="badge text-bg-success">NEW</span></div>
-                <h2 class="h5 fw-semibold mb-1">Laptop</h2>
-                <p class="text-secondary small mb-0">Card 1 · p-3</p>
+<body>
+    <header id="home" class="bg-white sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="#home">
+                <img src="assets/images/logo.png"  height="50">
+            </a>
+            <div class="d-flex gap-5">
+                <a href="#home" class="text-dark text-decoration-none">Trang chủ</a>
+                <a href="#catalog" class="text-dark text-decoration-none">Tour du lịch</a>
+                <a href="#contact" class="text-dark text-decoration-none">Liên hệ</a>
+            </div>
+            <div>
+                Giỏ hàng: <span>0</span>
             </div>
         </div>
+    </header>
 
-        <div class="col">
-            <div class="card h-100 rounded shadow-sm p-3">
-                <div class="mb-2"><span class="badge text-bg-danger">SALE</span></div>
-                <h2 class="h5 fw-semibold mb-1">Tai nghe</h2>
-                <p class="text-secondary small mb-0">Card 2 · rounded</p>
+    <main>
+        <section id="hero" class="hero p-5 text-white" style="background-image: url('assets/images/banner.jpg');">
+            <div class="container">
+                <h1>Khám phá Việt Nam tuyệt đẹp</h1>
+                <p>Những hành trình đáng nhớ cho bạn.</p>
+                <a href="#catalog" class="btn btn-cam">Khám phá tour du lịch</a>
             </div>
-        </div>
+        </section>
 
-        <div class="col"
-            <div class="card rounded shadow-sm p-3">
-                <h2 class="h5 fw-semibold mb-1">Phụ kiện</h2>
-                <p class="text-secondary small mb-0">Card 3 · g-3</p>
+        <section id="catalog" class="py-4">
+            <div class="container">
+                <h2 class="mb-3 text-center">Tour du lịch nổi bật</h2>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="card p-2">
+                            <img src="assets/images/item-01.jpg" alt="Tour Hạ Long 2N1Đ" class="anh-tour mb-2">
+                            <h5>Tour Hạ Long 2N1Đ</h5>
+                            <p>Du thuyền, tham quan vịnh và hang động.</p>
+                            <p class="gia">2.990.000 đ</p>
+                            <button type="button" class="btn btn-cam" onclick="themVaoGio('ha-long')">+ Thêm vào giỏ</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card p-2">
+                            <img src="assets/images/item-02.jpg" alt="Tour Hội An 3N2Đ" class="anh-tour mb-2">
+                            <h5>Tour Hội An 3N2Đ</h5>
+                            <p>Phố cổ, làng nghề và ẩm thực đặc sắc.</p>
+                            <p class="gia">4.290.000 đ</p>
+                            <button type="button" class="btn btn-cam" onclick="themVaoGio('hoi-an')">+ Thêm vào giỏ</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card p-2">
+                            <img src="assets/images/item-03.jpg" alt="Tour Sa Pa 3N2Đ" class="anh-tour mb-2">
+                            <h5>Tour Sa Pa 3N2Đ</h5>
+                            <p>Ruộng bậc thang, Fansipan và bản làng.</p>
+                            <p class="gia">4.990.000 đ</p>
+                            <button type="button" class="btn btn-cam" onclick="themVaoGio('sa-pa')">+ Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
+
+        <section id="cart" class="py-4 bg-light">
+            <div class="container">
+                <div class="row g-3">
+                    <div class="col-md-7">
+                        <div class="bg-white p-3 border">
+                            <h3>Giỏ đặt tour của bạn</h3>
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tour du lịch</th>
+                                            <th>Đơn giá</th>
+                                            <th>Số khách</th>
+                                            <th>Thành tiền</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cart-body">
+                                        <tr>
+                                            <td colspan="5">Giỏ trống</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="xoaGioHang()">Xóa giỏ hàng</button>
+                            <p class="mt-2"><strong>Tổng tiền: <span id="cart-total">0 đ</span></strong></p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="bg-white p-3 border">
+                            <h3>Thông tin đặt tour</h3>
+                            <form id="order-form" onsubmit="datTour(event)">
+                                <div class="mb-2">
+                                    <label for="ten">Họ và tên</label>
+                                    <input type="text" id="ten" class="form-control">
+                                </div>
+                                <div class="mb-2">
+                                    <label for="email">Email</label>
+                                    <input type="text" id="email" class="form-control">
+                                </div>
+                                <div class="mb-2">
+                                    <label for="sdt">Số điện thoại</label>
+                                    <input type="text" id="sdt" class="form-control">
+                                </div>
+                                <button type="submit" class="btn btn-cam">Đặt tour</button>
+                                <p id="thong-bao" class="mt-2"></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="chan-trang text-white p-3">
+        <div class="container">
+            <p>Travel Explorer - CSE122 – Đại học Thủy Lợi</p>
+            <p>Liên hệ: Hà Nội, Việt Nam</p>
         </div>
-    </div>
-</div>
+    </footer>
 
-
-
-
-
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
